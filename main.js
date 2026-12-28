@@ -78,6 +78,9 @@
 
     var nameEl    = document.getElementById('contact-name');
     var emailEl   = document.getElementById('contact-email');
+    var companyEl = document.getElementById('contact-company');
+    var statusEl  = document.getElementById('contact-status');
+    var draftEl   = document.getElementById('contact-draft');
     var messageEl = document.getElementById('contact-message');
     var consentEl = document.getElementById('contact-consent');
     var errName   = document.getElementById('error-name');
@@ -113,21 +116,24 @@
       return ok;
     }
 
+    CONTACT_FORM.addEventListener('input', function () {
+      if (statusEl) statusEl.hidden = true;
+    });
     CONTACT_FORM.addEventListener('submit', function (e) {
       e.preventDefault();
       if (!validate()) return;
-      CONTACT_FORM.reset();
-      setError(errName, ''); setError(errEmail, ''); setError(errMsg, ''); setError(errConsent, '');
-      var submitBtn = CONTACT_FORM.querySelector('[type="submit"]');
-      if (submitBtn) {
-        var orig = submitBtn.textContent;
-        submitBtn.textContent = 'Sent — we\'ll be in touch.';
-        submitBtn.disabled = true;
-        setTimeout(function () {
-          submitBtn.textContent = orig;
-          submitBtn.disabled = false;
-        }, 3500);
-      }
+      var body = [
+        'Name: ' + nameEl.value.trim(),
+        'Email: ' + emailEl.value.trim(),
+        'Company: ' + (companyEl && companyEl.value.trim() || 'Not specified'),
+        '',
+        messageEl.value.trim()
+      ].join('\r\n');
+      var href = 'mailto:info@winit.biz?subject=' + encodeURIComponent('WinIT website enquiry') +
+        '&body=' + encodeURIComponent(body);
+      if (draftEl) draftEl.href = href;
+      if (statusEl) statusEl.hidden = false;
+      window.location.href = href;
     });
   }
 
