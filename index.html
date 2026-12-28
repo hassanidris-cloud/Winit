@@ -447,7 +447,7 @@
 
           <!-- Form -->
           <div class="contact-form-panel">
-            <form id="contact-form" novalidate>
+            <form id="contact-form" action="mailto:info@winit.biz" method="post" enctype="text/plain">
               <div class="form-row">
                 <label class="f-lbl" for="contact-name">Name <span aria-hidden="true">*</span></label>
                 <input type="text" id="contact-name" name="name" required autocomplete="name" placeholder="Your name" aria-required="true">
@@ -474,7 +474,11 @@
                 </div>
                 <span class="form-error" id="error-consent" role="alert"></span>
               </div>
-              <button type="submit" class="btn btn-primary btn-send">Send Message</button>
+              <button type="submit" class="btn btn-primary btn-send">Open email draft</button>
+              <p style="font-size:0.875rem;margin-top:0.75rem;">Your email app opens with the enquiry filled in. Review and send the message there, or email <a href="mailto:info@winit.biz">info@winit.biz</a> directly.</p>
+              <p id="contact-status" role="status" hidden style="font-size:0.875rem;margin-top:0.75rem;">
+                Your enquiry has not been sent by this website. If your email app did not open, <a href="mailto:info@winit.biz" id="contact-draft">open the email draft again</a> or copy your message into an email.
+              </p>
             </form>
           </div>
         </div>
